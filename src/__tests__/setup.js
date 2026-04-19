@@ -35,3 +35,13 @@ Object.defineProperty(window.HTMLMediaElement.prototype, 'pause', {
     writable: true,
     value: () => { },
 })
+
+Object.defineProperty(window, 'ResizeObserver', {
+    configurable: true,
+    writable: true,
+    value: class {
+        observe() { }
+        unobserve() { }
+        disconnect() { }
+    },
+})
