@@ -1,0 +1,75 @@
+- generic [ref=e3]:
+  - banner [ref=e6]:
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - button "Jazz" [ref=e9] [cursor=pointer]
+        - button "Lo-Fi" [ref=e10] [cursor=pointer]
+        - button "Classical" [ref=e11] [cursor=pointer]
+      - button "add nature sound" [ref=e12] [cursor=pointer]
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - link [ref=e16] [cursor=pointer]:
+          - /url: https://facebook.com/radiotedu
+          - img [ref=e17]
+        - link [ref=e19] [cursor=pointer]:
+          - /url: https://twitter.com/radiotedu
+          - img [ref=e20]
+        - link [ref=e22] [cursor=pointer]:
+          - /url: https://youtube.com/radiotedu
+          - img [ref=e23]
+        - button "We love you too" [ref=e25] [cursor=pointer]:
+          - img [ref=e26]
+      - link "Visit RadioTEDU Homepage" [ref=e28] [cursor=pointer]:
+        - /url: https://radiotedu.com
+        - img [ref=e29]
+  - contentinfo [ref=e31]:
+    - generic [ref=e32]:
+      - button "Open Pomodoro" [ref=e34] [cursor=pointer]:
+        - img [ref=e36]
+        - generic [ref=e38]: Focus
+        - generic [ref=e39]: "|"
+        - generic [ref=e40]: 50:00
+        - generic [ref=e41]: "|"
+        - generic [ref=e42]:
+          - img [ref=e43]
+          - text: "0"
+        - img [ref=e45]
+      - button "50% | 50%" [ref=e48] [cursor=pointer]:
+        - img [ref=e49]
+        - generic [ref=e50]:
+          - img [ref=e51]
+          - text: 50%
+        - generic [ref=e55]: "|"
+        - generic [ref=e56]:
+          - img [ref=e57]
+          - text: 50%
+        - img [ref=e60]
+    - generic [ref=e62]:
+      - generic [ref=e63]: radiotedu / jazz
+      - generic [ref=e64]: on-air
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - button "Pause" [ref=e87] [cursor=pointer]:
+          - img [ref=e88]
+        - button "Restart stream" [ref=e72] [cursor=pointer]:
+          - img [ref=e73]
+      - generic [ref=e75]:
+        - generic "Set volume to 10%" [ref=e76] [cursor=pointer]
+        - generic "Set volume to 20%" [ref=e77] [cursor=pointer]
+        - generic "Set volume to 30%" [ref=e78] [cursor=pointer]
+        - generic "Set volume to 40%" [ref=e79] [cursor=pointer]
+        - generic "Set volume to 50%" [ref=e80] [cursor=pointer]
+        - generic "Set volume to 60%" [ref=e81] [cursor=pointer]
+        - generic "Set volume to 70%" [ref=e82] [cursor=pointer]
+        - generic "Set volume to 80%" [ref=e83] [cursor=pointer]
+        - generic "Set volume to 90%" [ref=e84] [cursor=pointer]
+        - generic "Set volume to 100%" [ref=e85] [cursor=pointer]
+  - region "Focus tutorial":
+    - img
+    - generic:
+      - generic: add nature sounds
+    - generic:
+      - generic: set pomodoro here
+    - generic:
+      - generic: adjust music / nature
+    - button "Got it" [ref=e91] [cursor=pointer]
