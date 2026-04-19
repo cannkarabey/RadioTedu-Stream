@@ -1,19 +1,38 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import VideoBackground from './components/VideoBackground'
 import Player from './components/Player'
 import ChannelSwitcher from './components/ChannelSwitcher'
-import { FaTimes, FaFacebookF, FaTwitter, FaYoutube, FaHeart, FaHome } from 'react-icons/fa'
+import { FaFacebookF, FaTwitter, FaYoutube, FaHeart, FaHome } from 'react-icons/fa'
 import Pomodoro from './components/Pomodoro'
 import Nature from './components/Nature'
 import Crossfader from './components/Crossfader'
+import FocusTutorial from './components/FocusTutorial'
 import { CHANNELS, DEFAULT_CHANNEL } from './channelConfig'
 
+const FOCUS_TUTORIAL_STORAGE_KEY = 'radiotedu-focus-tutorial-dismissed'
+
+function readTutorialDismissed() {
+  if (typeof window === 'undefined') return false
+
+  try {
+    return window.localStorage.getItem(FOCUS_TUTORIAL_STORAGE_KEY) === 'true'
+  } catch {
+    return false
+  }
+}
 
 export default function App() {
   const [currentChannel, setCurrentChannel] = useState(DEFAULT_CHANNEL)
   const [showLove, setShowLove] = useState(false)
   const [showNatureSounds, setShowNatureSounds] = useState(false)
   const [crossfaderValue, setCrossfaderValue] = useState(50)
+  const [tutorialDismissed, setTutorialDismissed] = useState(() => readTutorialDismissed())
+  const [showTutorial, setShowTutorial] = useState(() => !readTutorialDismissed())
+  const natureButtonRef = useRef(null)
+  const pomodoroMobileRef = useRef(null)
+  const pomodoroDesktopRef = useRef(null)
+  const crossfaderMobileRef = useRef(null)
+  const crossfaderDesktopRef = useRef(null)
 
   // Get current channel data
   const channel = CHANNELS[currentChannel]
@@ -37,6 +56,27 @@ export default function App() {
     setCurrentChannel(channelId)
   }
 
+  const dismissTutorial = () => {
+    setShowTutorial(false)
+    setTutorialDismissed(true)
+
+    try {
+      window.localStorage.setItem(FOCUS_TUTORIAL_STORAGE_KEY, 'true')
+    } catch {
+      // Ignore storage errors and keep the tutorial dismissible for the session.
+    }
+  }
+
+  const reopenTutorial = () => {
+    setShowTutorial(true)
+  }
+
+  const tutorialAnchors = {
+    nature: [natureButtonRef],
+    pomodoro: [pomodoroDesktopRef, pomodoroMobileRef],
+    mixer: [crossfaderDesktopRef, crossfaderMobileRef]
+  }
+
   return (
     <div className="relative h-dvh flex flex-col bg-bg-dark font-sans text-cream overflow-hidden">
       <VideoBackground mediaFile={currentBackground} isImage={isImage} focusPoint={channel.focusPoint} />
@@ -56,6 +96,7 @@ export default function App() {
 
           {/* Nature sounds button */}
           <button
+            ref={natureButtonRef}
             onClick={() => setShowNatureSounds(true)}
             className="player-control text-xs sm:text-sm px-3 py-1"
             title="Add nature sounds">
@@ -121,10 +162,12 @@ export default function App() {
         {/* Mobile/Tablet: Stack utilities ABOVE player - left aligned like player */}
         <div className="flex flex-col items-start gap-2 lg:hidden mb-2">
           {/* Pomodoro on top */}
-          <Pomodoro />
+          <div ref={pomodoroMobileRef} data-tutorial-anchor="pomodoro-mobile">
+            <Pomodoro />
+          </div>
 
           {/* Crossfader in middle - compact width like desktop */}
-          <div className="w-full max-w-sm">
+          <div ref={crossfaderMobileRef} className="w-full max-w-sm" data-tutorial-anchor="crossfader-mobile">
             <Crossfader
               crossfaderValue={crossfaderValue}
               setCrossfaderValue={setCrossfaderValue}
@@ -145,16 +188,24 @@ export default function App() {
       </footer>
 
       {/* Desktop only (1024px+): Fixed positioned utilities */}
-      <div className="hidden lg:block fixed bottom-4 left-1/2 transform -translate-x-1/2 z-20">
+      <div ref={crossfaderDesktopRef} className="hidden lg:block fixed bottom-4 left-1/2 transform -translate-x-1/2 z-20" data-tutorial-anchor="crossfader-desktop">
         <Crossfader
           crossfaderValue={crossfaderValue}
           setCrossfaderValue={setCrossfaderValue}
         />
       </div>
 
-      <div className="hidden lg:block fixed bottom-4 right-4 z-20">
+      <div ref={pomodoroDesktopRef} className="hidden lg:block fixed bottom-4 right-4 z-20" data-tutorial-anchor="pomodoro-desktop">
         <Pomodoro />
       </div>
+
+      <FocusTutorial
+        visible={showTutorial}
+        dismissed={tutorialDismissed}
+        onDismiss={dismissTutorial}
+        onReopen={reopenTutorial}
+        anchorRefs={tutorialAnchors}
+      />
 
     </div>
 

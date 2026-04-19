@@ -994,6 +994,146 @@ body {
   display: inline;
 }
 
+/* Focus tutorial overlay - warm handwritten notes */
+.focus-tutorial-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.focus-tutorial-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.focus-tutorial-arrow-path,
+.focus-tutorial-arrow-sketch,
+.focus-tutorial-arrow-tip {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.focus-tutorial-arrow-path {
+  stroke: rgba(247, 221, 210, 0.8);
+  stroke-width: 1.18;
+  filter: drop-shadow(0 1px 1px rgba(12, 8, 10, 0.14));
+}
+
+.focus-tutorial-arrow-sketch {
+  stroke: rgba(111, 78, 77, 0.24);
+  stroke-width: 0.88;
+  stroke-dasharray: 1.2 6.6;
+}
+
+.focus-tutorial-arrow-tip {
+  stroke: rgba(247, 221, 210, 0.8);
+  stroke-width: 1.12;
+}
+
+.focus-tutorial-note {
+  position: fixed;
+  padding: 10px 12px 9px;
+  border-radius: 16px 13px 17px 12px;
+  background:
+    linear-gradient(180deg, rgba(255, 248, 242, 0.82), rgba(255, 239, 234, 0.72));
+  border: 1px solid rgba(221, 174, 165, 0.32);
+  color: rgba(92, 64, 62, 0.88);
+  font-family: 'Segoe Print', 'Bradley Hand', 'Marker Felt', 'Comic Sans MS', cursive;
+  font-size: 13px;
+  line-height: 1.15;
+  letter-spacing: 0.12px;
+  box-shadow: 0 10px 22px rgba(10, 8, 10, 0.09);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) rotate(var(--note-rotate, 0deg));
+  animation: focus-tutorial-note-in 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.focus-tutorial-note-text {
+  display: block;
+  text-wrap: balance;
+}
+
+.focus-tutorial-controls {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 36;
+  pointer-events: auto;
+}
+
+.focus-tutorial-dismiss,
+.focus-tutorial-reopen {
+  border: 1px solid rgba(236, 199, 190, 0.42);
+  background: rgba(255, 244, 239, 0.46);
+  color: rgba(94, 65, 63, 0.86);
+  box-shadow: 0 6px 20px rgba(8, 6, 8, 0.12);
+  backdrop-filter: blur(4px);
+  transition: opacity 0.24s ease, transform 0.24s ease, border-color 0.24s ease;
+  pointer-events: auto;
+}
+
+.focus-tutorial-dismiss {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: 'Segoe Print', 'Bradley Hand', 'Marker Felt', 'Comic Sans MS', cursive;
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.focus-tutorial-reopen {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 36;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-family: 'Segoe Print', 'Bradley Hand', 'Marker Felt', 'Comic Sans MS', cursive;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0.72;
+}
+
+.focus-tutorial-dismiss:hover {
+  opacity: 1;
+  border-color: rgba(248, 217, 208, 0.72);
+  transform: translateY(-1px);
+}
+
+.focus-tutorial-reopen:hover {
+  opacity: 1;
+  border-color: rgba(248, 217, 208, 0.72);
+  transform: translateX(-50%) translateY(-1px);
+}
+
+.focus-tutorial-dismiss:focus-visible,
+.focus-tutorial-reopen:focus-visible {
+  outline: 2px solid rgba(255, 240, 232, 0.9);
+  outline-offset: 2px;
+}
+
+@keyframes focus-tutorial-note-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) rotate(var(--note-rotate, 0deg));
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(var(--note-rotate, 0deg));
+  }
+}
+
 /* Responsive */
 @media (max-width: 640px) {
   .crossfader-reset-btn {
@@ -1025,6 +1165,19 @@ body {
     font-size: 10px;
     min-width: 35px;
     padding: 2px 6px;
+  }
+
+  .focus-tutorial-note {
+    font-size: 12px;
+    padding: 9px 11px 8px;
+  }
+
+  .focus-tutorial-controls {
+    top: 14px;
+  }
+
+  .focus-tutorial-reopen {
+    top: 14px;
   }
 }
 
@@ -1122,6 +1275,22 @@ body {
     padding: 3px 8px;
     font-size: 10px;
   }
+
+  .focus-tutorial-note {
+    font-size: 11.5px;
+    line-height: 1.1;
+  }
+
+  .focus-tutorial-dismiss {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .focus-tutorial-reopen {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
 }
 
 /* Very small screens (360px) */
@@ -1143,5 +1312,22 @@ body {
   .channel-btn {
     padding: 2px 6px;
     font-size: 9px;
+  }
+
+  .focus-tutorial-note {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-tutorial-note {
+    animation: none;
+    opacity: 1;
+    transform: rotate(var(--note-rotate, 0deg));
+  }
+
+  .focus-tutorial-dismiss,
+  .focus-tutorial-reopen {
+    transition: none;
   }
 }
